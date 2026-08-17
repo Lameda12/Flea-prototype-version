@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BGC Flea
 
-## Getting Started
+A secondhand marketplace for expats in BGC / Manila. Weekend MVP: browse a public
+feed of listings, post something to sell, and contact the seller by email.
+No auth, no chat, no payments — just a feed, a form, and an inbox.
 
-First, run the development server:
+## Setup
+
+**1. Install dependencies**
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**2. Create a Supabase project and run the schema**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a project at [supabase.com](https://supabase.com), then open the SQL
+editor and paste the contents of `supabase/schema.sql`. Run it once — it
+creates the `listings` and `interests` tables, enables Row Level Security,
+and creates the public `listing-images` storage bucket.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**3. Set up Resend**
 
-## Learn More
+Create a free account at [resend.com](https://resend.com) and grab an API
+key. For local testing you can send from `onboarding@resend.dev` without
+verifying a domain.
 
-To learn more about Next.js, take a look at the following resources:
+**4. Configure environment variables**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cp .env.local.example .env.local
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Fill in `.env.local` with your Supabase project URL, anon key, and service
+role key (Project Settings → API), plus your Resend API key and from
+address.
 
-## Deploy on Vercel
+**5. (Optional) Seed some listings, then run the app**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run seed   # inserts the 12 placeholder listings in data/seed.json
+npm run dev    # http://localhost:3000
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How it works
+
+- **`/`** — public feed of listings. Server component, reads directly from
+  Supabase. Filter by category chip, neighbourhood, or search by title.
+- **`/listing/[id]`** — listing detail with a photo stack and an "I want
+  this" button. Submitting the dialog inserts a row into `interests` and
+  emails the seller (via Resend) with the buyer's email and message. The
+  seller's email is never sent to the browser — the feed and detail queries
+  only select the public columns, and the notification email is built and
+  sent entirely server-side.
+- **`/sell`** — post a listing. Uploads up to 3 photos to the
+  `listing-images` Supabase Storage bucket, inserts a row into `listings`,
+  and redirects to the new listing.
+
+## Stack
+
+Next.js (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Supabase
+(Postgres, Storage, RLS) · Resend
+
+## Project structure
+
+```
+app/
+  page.tsx                 # home feed
+  listing/[id]/            # listing detail + interest server action
+  sell/                    # sell form + create-listing server action
+components/
+  ui/                      # shadcn/ui primitives
+  listing-card.tsx, filters.tsx, sell-form.tsx, interest-dialog.tsx, ...
+lib/
+  supabase/                # server, browser, and admin (service role) clients
+  types.ts, format.ts, resend.ts
+supabase/schema.sql         # tables, RLS policies, storage bucket
+scripts/seed.ts             # inserts data/seed.json via the service role key
+data/seed.json               # 12 placeholder listings
+```
+
+## Non-goals (v2)
+
+Auth, chat, offers, checkout/payments, profiles, saved items, i18n,
+image carousels, edit/delete listings, admin tools, sort dropdown, bundles.
