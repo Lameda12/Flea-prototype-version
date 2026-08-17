@@ -1,0 +1,183 @@
+[
+  {
+    "title": "2016 Honda Civic, well maintained",
+    "description": "Selling my Civic before I move back home. Regularly serviced at Honda Cars BGC, no accidents, all papers clean. LTO registration up to date.",
+    "category": "Cars",
+    "condition": "Good",
+    "price": 650000,
+    "is_free": false,
+    "neighbourhood": "BGC",
+    "images": [
+      "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=800&q=80",
+      "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&q=80"
+    ],
+    "seller_name": "James",
+    "seller_email": "james.expat@example.com",
+    "hoursAgo": 5
+  },
+  {
+    "title": "IKEA MALM bed frame + mattress",
+    "description": "Queen size, white. Moving to a smaller place so it has to go. Disassembled and ready for pickup.",
+    "category": "Furniture",
+    "condition": "Good",
+    "price": 8000,
+    "is_free": false,
+    "neighbourhood": "BGC",
+    "images": [
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=80"
+    ],
+    "seller_name": "Sophie",
+    "seller_email": "sophie.d@example.com",
+    "hoursAgo": 9
+  },
+  {
+    "title": "iPhone 13, 128GB, unlocked",
+    "description": "Good battery health (89%), always used with a case and screen protector. Comes with original box and charger.",
+    "category": "Tech",
+    "condition": "Good",
+    "price": 22000,
+    "is_free": false,
+    "neighbourhood": "Makati",
+    "images": [
+      "https://images.unsplash.com/photo-1632661674596-df8be070a5c5?w=800&q=80"
+    ],
+    "seller_name": "Marco",
+    "seller_email": "marco.t@example.com",
+    "hoursAgo": 2
+  },
+  {
+    "title": "Moving out — free books and kitchenware",
+    "description": "Box of novels, a rice cooker, some plates and mugs. First come first served, just come grab it.",
+    "category": "Free Stuff",
+    "condition": "Fair",
+    "price": null,
+    "is_free": true,
+    "neighbourhood": "Pasig",
+    "images": [
+      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80"
+    ],
+    "seller_name": "Amara",
+    "seller_email": "amara.k@example.com",
+    "hoursAgo": 30
+  },
+  {
+    "title": "Road bike, size M",
+    "description": "Aluminum frame road bike, size medium (fits 5'6\"-5'10\"). Rides great, just don't have time for it anymore.",
+    "category": "Others",
+    "condition": "Good",
+    "price": 12000,
+    "is_free": false,
+    "neighbourhood": "BGC",
+    "images": [
+      "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800&q=80"
+    ],
+    "seller_name": "Liam",
+    "seller_email": "liam.oconnor@example.com",
+    "hoursAgo": 14
+  },
+  {
+    "title": "6-seater dining table",
+    "description": "Solid wood dining table with 6 chairs. A few scuffs on the legs but sturdy and comfortable.",
+    "category": "Furniture",
+    "condition": "Fair",
+    "price": 15000,
+    "is_free": false,
+    "neighbourhood": "Makati",
+    "images": [
+      "https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800&q=80"
+    ],
+    "seller_name": "Elena",
+    "seller_email": "elena.rossi@example.com",
+    "hoursAgo": 48
+  },
+  {
+    "title": "Sony WH-1000XM4 headphones",
+    "description": "Barely used, still sounds brand new. Comes with the case and charging cable.",
+    "category": "Tech",
+    "condition": "Like New",
+    "price": 9500,
+    "is_free": false,
+    "neighbourhood": "BGC",
+    "images": [
+      "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=800&q=80"
+    ],
+    "seller_name": "Priya",
+    "seller_email": "priya.s@example.com",
+    "hoursAgo": 3
+  },
+  {
+    "title": "Free houseplants, various sizes",
+    "description": "Pothos, snake plant, and a small monstera. Repotting everything before my flight so these need new homes this week.",
+    "category": "Free Stuff",
+    "condition": "Good",
+    "price": null,
+    "is_free": true,
+    "neighbourhood": "BGC",
+    "images": [
+      "https://images.unsplash.com/photo-1463320726281-696a485928c7?w=800&q=80"
+    ],
+    "seller_name": "Noah",
+    "seller_email": "noah.b@example.com",
+    "hoursAgo": 20
+  },
+  {
+    "title": "Yamaha Mio scooter 2019",
+    "description": "Reliable daily driver, recently changed oil and tires. OR/CR up to date, no LTO issues.",
+    "category": "Cars",
+    "condition": "Good",
+    "price": 55000,
+    "is_free": false,
+    "neighbourhood": "Pasig",
+    "images": [
+      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80"
+    ],
+    "seller_name": "Diego",
+    "seller_email": "diego.f@example.com",
+    "hoursAgo": 60
+  },
+  {
+    "title": "Golf clubs full set",
+    "description": "Complete set with bag, driver through putter. Great for a beginner or as a backup set.",
+    "category": "Others",
+    "condition": "Fair",
+    "price": 18000,
+    "is_free": false,
+    "neighbourhood": "Makati",
+    "images": [
+      "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=800&q=80"
+    ],
+    "seller_name": "Henrik",
+    "seller_email": "henrik.l@example.com",
+    "hoursAgo": 75
+  },
+  {
+    "title": "L-shaped sofa, grey fabric",
+    "description": "Comfortable sectional sofa, grey fabric, minor wear on the armrests. Pickup only, it's heavy.",
+    "category": "Furniture",
+    "condition": "Good",
+    "price": 13000,
+    "is_free": false,
+    "neighbourhood": "Pasig",
+    "images": [
+      "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&q=80"
+    ],
+    "seller_name": "Yuki",
+    "seller_email": "yuki.t@example.com",
+    "hoursAgo": 100
+  },
+  {
+    "title": "Nintendo Switch OLED + games",
+    "description": "OLED model with dock, two controllers, and five games including Zelda and Mario Kart. Everything works perfectly.",
+    "category": "Tech",
+    "condition": "Like New",
+    "price": 14500,
+    "is_free": false,
+    "neighbourhood": "Makati",
+    "images": [
+      "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=800&q=80"
+    ],
+    "seller_name": "Fatima",
+    "seller_email": "fatima.z@example.com",
+    "hoursAgo": 7
+  }
+]
